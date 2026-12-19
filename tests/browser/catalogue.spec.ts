@@ -204,3 +204,26 @@ test('production caches timing assets and restores word highlighting after an of
   await page.evaluate(time => { (window as any).__audio.currentTime = time; }, (word.start + word.end) / 2);
   await expect.poll(async () => (await page.locator('.active-word').allTextContents()).join('')).toBe(word.word);
 });
+
+test('Ivan Ilyich follows speech within long paragraphs on a phone', async ({ page }) => {
+  const slug = 'the-death-of-ivan-ilyich';
+  const timing = JSON.parse(readFileSync(`public${readAlong[slug].chapters[0].url}`, 'utf8')) as ChapterAlignment;
+  const { paragraphs } = JSON.parse(readFileSync(`public/books/${slug}/0.json`, 'utf8')) as { paragraphs: string[] };
+  const long = paragraphs.reduce((a, b) => a.length > b.length ? a : b);
+  const start = paragraphs.join('\n\n').indexOf(long);
+  const words = timing.words.filter(w => w.startOffset >= start && w.endOffset <= start + long.length);
+  await setup(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`/book/${slug}`);
+  await expect(page.locator('[data-pidx="0"]')).toContainText('INSIDE the great building');
+  await page.getByRole('button', { name: 'Play', exact: true }).click();
+  for (const word of [words[1], words.at(-2)!]) {
+    await page.evaluate(time => { (window as any).__audio.currentTime = time; }, (word.start + word.end) / 2);
+    await expect.poll(async () => (await page.locator('.active-word').allTextContents()).join('')).toBe(word.word);
+    await expect.poll(() => page.locator('.active-word').first().evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.top > 110 && rect.bottom < document.querySelector('[aria-label="Audio player"]')!.getBoundingClientRect().top;
+    })).toBe(true);
+  }
+});

@@ -17,7 +17,7 @@ const timing = (slug: string, i: number) => {
 };
 
 test('every badged title has complete, revision-matched and content-addressed word timings', () => {
-  assert.deepEqual(synced.map(b => b.slug).sort(), ['metamorphosis', 'the-art-of-war']);
+  assert.deepEqual(synced.map(b => b.slug).sort(), ['metamorphosis', 'the-art-of-war', 'the-death-of-ivan-ilyich']);
   let chapters = 0;
   for (const book of synced) book.chapters.forEach((_, i) => {
     const url = alignmentUrl(book, i)!;
@@ -29,7 +29,7 @@ test('every badged title has complete, revision-matched and content-addressed wo
     assert.ok(data.words.every(w => w.end - w.start <= 3.001));
     chapters++;
   });
-  assert.equal(chapters, 10);
+  assert.equal(chapters, 22);
 });
 
 test('book badges disappear when the edition, recording or chapter coverage changes', () => {

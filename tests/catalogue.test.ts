@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFileSync, readdirSync } from 'node:fs';
 import { gunzipSync } from 'node:zlib';
 import { test } from 'node:test';
@@ -14,7 +15,7 @@ const generated = JSON.parse(readFileSync('src/data/books.generated.json', 'utf8
 const get = (slug: string) => generated.find(b => b.slug === slug)!;
 
 test('every catalogue file reproduces from pinned sources with complete text/audio coverage', () => {
-  assert.equal(specs.length, 19);
+  assert.equal(specs.length, 20);
   let chapters = 0;
   let recordings = 0;
   for (const spec of specs) {
@@ -30,8 +31,8 @@ test('every catalogue file reproduces from pinned sources with complete text/aud
     chapters += prepared.texts.length;
     recordings += prepared.book.chapters.reduce((sum, c) => sum + c.audioParts!.length, 0);
   }
-  assert.equal(chapters, 467);
-  assert.equal(recordings, 477); // ten alternates and one unmatched editorial introduction excluded
+  assert.equal(chapters, 479);
+  assert.equal(recordings, 489); // ten alternates and one unmatched editorial introduction excluded
 });
 
 test('Pride and Prejudice follows recorded chapter ranges without publisher/preface material', () => {
@@ -137,4 +138,26 @@ test('annotations relocate by saved excerpt; ambiguous or removed text keeps its
   const absent = relocateHighlight(highlight, book, ['Different translation', '']);
   assert.equal(absent.unresolved, true);
   assert.equal(absent.note, 'Keep me');
+});
+
+test('Ivan Ilyich includes just the twelve Garnett chapters with the local RP narration', () => {
+  const slug = 'the-death-of-ivan-ilyich';
+  const { book, texts } = prepareBook(specs.find(s => s.slug === slug)!, raw(slug));
+  assert.equal(book.gutenbergId, 79990);
+  assert.equal(book.librivoxId, undefined);
+  assert.match(book.narration!, /RP · AI voice/);
+  assert.equal(texts.length, 12);
+  assert.match(texts[0].paragraphs[0], /^INSIDE the great building of the Law Courts/);
+  assert.match(texts[5].paragraphs[0], /^Ivan Ilyitch saw that he was dying/);
+  assert.match(texts[11].paragraphs.at(-2)!, /stretched and died\.$/);
+  assert.equal(texts[11].paragraphs.at(-1), 'March 25, 1886.');
+  const headings = 'I II III IV V VI VII VIII IX X XI XII'.split(' ');
+  book.chapters.forEach((chapter, i) => {
+    assert.deepEqual(chapter.textSections, [headings[i]]);
+    assert.equal(chapter.audioParts!.length, 1);
+    const bytes = readFileSync(`public${chapter.audioUrl}`);
+    const hash = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+    assert.equal(chapter.audioUrl, `/narration/${slug}/${i}.${hash}.ogg`);
+    assert.equal(bytes.toString('ascii', 0, 4), 'OggS');
+  });
 });

@@ -105,7 +105,6 @@ export function ChapterText({
   const containerRef = useRef<HTMLDivElement>(null);
   const paraRefs = useRef(new Map<number, HTMLParagraphElement>());
   const lastUserScrollRef = useRef(0);
-  const lastFollowedParagraphRef = useRef<number | null>(null);
   const [flashPara, setFlashPara] = useState<number | null>(null);
 
   const registerRef = useCallback((idx: number, el: HTMLParagraphElement | null) => {
@@ -144,14 +143,19 @@ export function ChapterText({
     };
   }, []);
 
-  // Keep the spoken word in view
-  useEffect(() => { lastFollowedParagraphRef.current = null; }, [text]);
+  // A paragraph can be taller than a phone screen. Follow the highlighted
+  // word only as it approaches the sticky toolbar or playback controls.
   useEffect(() => {
-    if (activeParagraph === null || activeParagraph === lastFollowedParagraphRef.current) return;
-    if (Date.now() - lastUserScrollRef.current < 4000) return;
-    lastFollowedParagraphRef.current = activeParagraph;
-    paraRefs.current.get(activeParagraph)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
-  }, [activeParagraph]);
+    if (activeParagraph === null || !activeRange || Date.now() - lastUserScrollRef.current < 4000) return;
+    const word = paraRefs.current.get(activeParagraph)?.querySelector('.active-word');
+    if (!word) return;
+    const box = word.getBoundingClientRect();
+    const bottom = document.querySelector('[aria-label="Audio player"]')?.getBoundingClientRect().top ?? window.innerHeight;
+    if (box.top < 130 || box.bottom > bottom - 46) {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      word.scrollIntoView({ block: 'center', behavior: reduced ? 'instant' : 'smooth' });
+    }
+  }, [activeParagraph, activeRange?.start]);
 
   // Jump to a search result / saved annotation
   useEffect(() => {
