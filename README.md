@@ -4,7 +4,8 @@
 
 A free, open-source audiobook reader that pairs [LibriVox](https://librivox.org)
 public-domain recordings with [Project Gutenberg](https://www.gutenberg.org)
-full text, so you can follow along as you listen. 19 classic books, offline
+full text, so you can follow along as you listen. The Death of Ivan Ilyich uses
+a local synthetic British English narration. 20 classic books, offline
 support, highlights & notes, and lightweight social features. Works fully
 without an account.
 

@@ -25,7 +25,9 @@ export interface Book {
   description: string;
   coverUrl?: string;
   gutenbergId?: number;
-  librivoxId: number;
+  /** LibriVox ID for volunteer readings. Locally narrated editions credit the voice separately. */
+  librivoxId?: number;
+  narration?: string;
   librivoxUrl?: string;
   /** Seconds, whole book */
   totalDuration: number;

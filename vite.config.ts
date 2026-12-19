@@ -80,7 +80,9 @@ export default defineConfig({
           {
             // Full CORS downloads populate this cache; streamed 206 responses
             // pass through to the network. Cached audio supports seeking.
-            urlPattern: /^https:\/\/.*archive\.org\/.*\.mp3$/i,
+            urlPattern: ({ url, sameOrigin }) =>
+              /^https:\/\/.*archive\.org\/.*\.mp3$/i.test(url.href) ||
+              (sameOrigin && /^\/narration\/[^/]+\/[^/]+\.ogg$/i.test(url.pathname)),
             handler: 'CacheFirst',
             options: {
               cacheName: 'ausculto-audio',

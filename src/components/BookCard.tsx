@@ -65,6 +65,7 @@ export function BookCard({ book, progressPercent = 0, readers = 0 }: BookCardPro
           {formatDuration(book.totalDuration)}
           {progressPercent > 0 && <span className="text-gold"> · {progressPercent}%</span>}
         </p>
+        {book.narration && <p className="mt-1 text-xs text-muted">{book.narration}</p>}
         <ReadAlongBadge book={book} />
       </div>
     </Link>

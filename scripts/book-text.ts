@@ -128,6 +128,11 @@ export function extractSections(slug: string, raw: string): TextSection[] {
       ps = bodyFrom(ps, 'Squire Trelawney, Dr. Livesey', p => !!id(p));
       return clean(split(ps, id, 34));
     }
+    case 'the-death-of-ivan-ilyich':
+      // Garnett's anthology repeats title pages. Only its first novella is read.
+      start('INSIDE the great building of the Law Courts', /^I$/);
+      stop(/^FAMILY HAPPINESS$/);
+      return split(ps, numbered(/^([IVX]+)$/), 12);
     case 'the-time-machine':
       start('The Time Traveller (for so it will be convenient', /^I$/);
       // This pinned historical edition has the recording's twelve divisions.

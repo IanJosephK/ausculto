@@ -7635,5 +7635,206 @@
     ],
     "excludedAudio": [],
     "legacyCount": 6
+  },
+  {
+    "slug": "the-death-of-ivan-ilyich",
+    "title": "The Death of Ivan Ilyich",
+    "author": "Leo Tolstoy",
+    "year": 1886,
+    "genre": "Novellas",
+    "description": "His colleagues are already wondering who will get his job. Tolstoy begins with the death of a successful judge, then takes us back through the choices that made up his life.",
+    "gutenbergId": 79990,
+    "source": {
+      "url": "https://www.gutenberg.org/cache/epub/79990/pg79990.txt",
+      "sha256": "dc3d1f8c7c130b601384e5ca89d59388b9055f380876e9e7f75dc044896a2b46",
+      "cacheFile": "the-death-of-ivan-ilyich.txt",
+      "credit": "Translated by Constance Garnett · British English (RP) · Synthetic narration by Kokoro, Emma"
+    },
+    "matchRank": 100,
+    "chapters": [
+      {
+        "id": "the-death-of-ivan-ilyich-I",
+        "title": "Chapter 1",
+        "textSections": [
+          "I"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-1",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/0.49882ac545d2.ogg",
+            "duration": 1096.2767,
+            "legacyIndex": 0
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-II",
+        "title": "Chapter 2",
+        "textSections": [
+          "II"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-2",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/1.0d3004c004f8.ogg",
+            "duration": 1058.7067,
+            "legacyIndex": 1
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-III",
+        "title": "Chapter 3",
+        "textSections": [
+          "III"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-3",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/2.bf3a8fc969a2.ogg",
+            "duration": 973.891,
+            "legacyIndex": 2
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-IV",
+        "title": "Chapter 4",
+        "textSections": [
+          "IV"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-4",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/3.cbcb60f09338.ogg",
+            "duration": 935.8967,
+            "legacyIndex": 3
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-V",
+        "title": "Chapter 5",
+        "textSections": [
+          "V"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-5",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/4.e6777ff38b74.ogg",
+            "duration": 493.312,
+            "legacyIndex": 4
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-VI",
+        "title": "Chapter 6",
+        "textSections": [
+          "VI"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-6",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/5.70a9ab9ce7f5.ogg",
+            "duration": 357.2517,
+            "legacyIndex": 5
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-VII",
+        "title": "Chapter 7",
+        "textSections": [
+          "VII"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-7",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/6.5ab5b542e908.ogg",
+            "duration": 532.6617,
+            "legacyIndex": 6
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-VIII",
+        "title": "Chapter 8",
+        "textSections": [
+          "VIII"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-8",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/7.28d3ceab2792.ogg",
+            "duration": 813.3367,
+            "legacyIndex": 7
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-IX",
+        "title": "Chapter 9",
+        "textSections": [
+          "IX"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-9",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/8.a065ec80f7db.ogg",
+            "duration": 307.626,
+            "legacyIndex": 8
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-X",
+        "title": "Chapter 10",
+        "textSections": [
+          "X"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-10",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/9.6a9c2f66bb7c.ogg",
+            "duration": 255.1633,
+            "legacyIndex": 9
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-XI",
+        "title": "Chapter 11",
+        "textSections": [
+          "XI"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-11",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/10.c2c5241a8fac.ogg",
+            "duration": 319.994,
+            "legacyIndex": 10
+          }
+        ]
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-XII",
+        "title": "Chapter 12",
+        "textSections": [
+          "XII"
+        ],
+        "audioParts": [
+          {
+            "id": "the-death-of-ivan-ilyich-rp-12",
+            "audioUrl": "/narration/the-death-of-ivan-ilyich/11.57010c677842.ogg",
+            "duration": 252.562,
+            "legacyIndex": 11
+          }
+        ]
+      }
+    ],
+    "excludedAudio": [],
+    "legacyCount": 12,
+    "narration": "British English · RP · AI voice"
   }
 ]

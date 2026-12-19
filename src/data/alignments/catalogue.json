@@ -88,5 +88,106 @@
         "coverage": 0.985
       }
     ]
+  },
+  "the-death-of-ivan-ilyich": {
+    "textRevision": "4bcca396184af43e",
+    "chapters": [
+      {
+        "id": "the-death-of-ivan-ilyich-I",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/0.49882ac545d2.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/0.4157b5f94cef.json",
+        "coverage": 0.9997
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-II",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/1.0d3004c004f8.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/1.5999e3f62726.json",
+        "coverage": 0.99939
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-III",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/2.bf3a8fc969a2.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/2.8f37a858b2c6.json",
+        "coverage": 0.99934
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-IV",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/3.cbcb60f09338.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/3.077598910e43.json",
+        "coverage": 1.0
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-V",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/4.e6777ff38b74.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/4.5b3864011771.json",
+        "coverage": 0.99873
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-VI",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/5.70a9ab9ce7f5.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/5.f491a914082b.json",
+        "coverage": 0.99919
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-VII",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/6.5ab5b542e908.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/6.d16bbc4070e3.json",
+        "coverage": 0.99825
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-VIII",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/7.28d3ceab2792.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/7.3ad48673b692.json",
+        "coverage": 0.99924
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-IX",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/8.a065ec80f7db.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/8.79e768a19036.json",
+        "coverage": 0.99805
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-X",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/9.6a9c2f66bb7c.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/9.a8f4d9fc95d2.json",
+        "coverage": 0.99879
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-XI",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/10.c2c5241a8fac.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/10.0248a448dbf3.json",
+        "coverage": 1.0
+      },
+      {
+        "id": "the-death-of-ivan-ilyich-XII",
+        "audioUrls": [
+          "/narration/the-death-of-ivan-ilyich/11.57010c677842.ogg"
+        ],
+        "url": "/alignments/the-death-of-ivan-ilyich/11.d9ab368f0cfe.json",
+        "coverage": 0.99768
+      }
+    ]
   }
 }

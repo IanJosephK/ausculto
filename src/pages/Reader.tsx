@@ -267,7 +267,7 @@ function ReaderInner({ book }: { book: Book }) {
           </Link>
           <div className="min-w-0 flex-1 px-2 text-center">
             <p className="truncate font-display text-sm font-semibold">{book.title}</p>
-            <p className="truncate text-xs text-muted">{book.author}</p>
+            <p className="truncate text-xs text-muted">{book.author}{book.narration && ' · ' + book.narration}</p>
           </div>
           <button
             onClick={() => void annotations.toggleBookmark(book.slug, player.chapterIndex)}
